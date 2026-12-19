@@ -66,28 +66,227 @@
 
         </section>
 
-        <!-- Segunda pantalla (preparada para la siguiente fase) -->
-        <section class="next-screen hidden" id="nextScreen">
+<!-- SEGUNDA PANTALLA -->
+<section class="next-screen hidden" id="nextScreen">
 
-            <div class="main-heart small-heart">
-                <span>♥</span>
+    <div class="main-heart small-heart">
+        <span>♥</span>
+    </div>
+
+    <p class="small-title">NUESTRO PRIMER CAPÍTULO</p>
+
+    <h2>Qué bonito es tenerte en mi vida.</h2>
+
+    <p class="welcome-description">
+        Cada momento contigo se convierte
+        en un recuerdo que quiero conservar.
+    </p>
+
+    <div class="coming-soon">
+        <span>♡</span>
+        <p>Y quiero enseñarte algunos de ellos...</p>
+    </div>
+
+    <button class="start-button" id="memoriesButton">
+        Ver nuestros recuerdos ♡
+    </button>
+
+</section>
+
+
+<!-- TERCERA PANTALLA: ÁLBUM DE RECUERDOS -->
+<section class="memories-screen hidden" id="memoriesScreen">
+
+    <header class="memories-header">
+
+        <p class="small-title">NUESTROS MOMENTOS</p>
+
+        <h2>Un álbum para ti, mi amor ♡</h2>
+
+        <p>
+            Porque hay momentos que merecen
+            quedarse guardados para siempre.
+        </p>
+
+    </header>
+
+
+    <!-- ÁLBUM POLAROID -->
+    <div class="polaroid-gallery">
+
+        <!-- FOTOGRAFÍA 1 -->
+        <article class="polaroid polaroid-one">
+
+            <div class="photo-container">
+                <img
+                    src="assets/images/recuerdo-1.jpg"
+                    alt="Nuestro primer recuerdo"
+                    loading="lazy"
+                >
             </div>
 
-            <p class="small-title">NUESTRO PRIMER CAPÍTULO</p>
+            <div class="polaroid-caption">
+                <p>Un momento especial ♡</p>
+                <span>Un recuerdo contigo</span>
+            </div>
 
-            <h2>Qué bonito es tenerte en mi vida.</h2>
+        </article>
 
-            <p class="welcome-description">
-                Esto apenas comienza, mi amor.
-                Todavía tenemos muchos recuerdos por crear.
+
+        <!-- FOTOGRAFÍA 2 -->
+        <article class="polaroid polaroid-two">
+
+            <div class="photo-container">
+                <img
+                    src="assets/images/recuerdo-2.jpg"
+                    alt="Un momento juntos"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="polaroid-caption">
+                <p>De esos días bonitos</p>
+                <span>Contigo todo es especial</span>
+            </div>
+
+        </article>
+
+
+        <!-- FOTOGRAFÍA 3 -->
+        <article class="polaroid polaroid-three">
+
+            <div class="photo-container">
+                <img
+                    src="assets/images/recuerdo-3.jpg"
+                    alt="Otro recuerdo especial"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="polaroid-caption">
+                <p>Un recuerdo más ♥</p>
+                <span>Y muchos por venir...</span>
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <div class="album-message">
+
+        <span>♡</span>
+
+        <p>
+            No importa cuántas fotografías tengamos,
+            siempre habrá nuevos momentos que
+            guardar contigo.
+        </p>
+
+        <span>♡</span>
+
+    </div>
+
+
+    <button class="start-button" id="continueButton">
+        Continuar nuestra historia
+        <span>♡</span>
+    </button>
+
+</section>
+
+
+<!-- FASE 3: CARTA PARA MARIAN -->
+<section class="letter-screen hidden" id="letterScreen">
+
+    <header class="letter-header">
+        <p class="small-title">ALGO QUE QUIERO DECIRTE</p>
+        <h2>Una carta para mi amor ♡</h2>
+        <p>Hay palabras que merecen un lugar especial.</p>
+    </header>
+
+    <!-- SOBRE INTERACTIVO -->
+    <div class="envelope-container" id="envelopeContainer">
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter-preview">
+                <span>Para Marian</span>
+                <span>Con mucho cariño ♡</span>
+            </div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-heart">♥</div>
+
+        </div>
+
+    </div>
+
+    <p class="envelope-instruction" id="envelopeInstruction">
+        Toca el sobre para abrir tu carta ♡
+    </p>
+
+    <!-- CARTA -->
+    <article class="letter-paper hidden" id="letterPaper">
+
+        <div class="letter-decoration">♡</div>
+
+        <p class="letter-greeting">Para mi querida Marian:</p>
+
+        <div class="letter-content">
+
+            <p>
+                Mi amor, quería aprovechar este momento
+                para dedicarte unas palabras.
             </p>
 
-            <div class="coming-soon">
-                <span>♡</span>
-                <p>Hay muchas cosas bonitas esperándote...</p>
-            </div>
+            <p>
+                Desde que comenzamos esta historia,
+                has formado parte de momentos que
+                quiero guardar con mucho cariño.
+            </p>
 
-        </section>
+            <p>
+                Me hace feliz poder compartir contigo,
+                conocerte cada día un poquito más
+                y seguir creando recuerdos a tu lado.
+            </p>
+
+            <p>
+                No sé qué nos espera más adelante,
+                pero sí sé que quiero disfrutar cada
+                momento que podamos compartir.
+            </p>
+
+            <p>
+                Gracias por formar parte de mi vida,
+                por ser tú y por permitirme compartir
+                esta pequeña historia contigo.
+            </p>
+
+        </div>
+
+        <div class="letter-signature">
+            <p>Con mucho amor,</p>
+            <span>Tu persona especial ♥</span>
+        </div>
+
+        <div class="letter-decoration">✿</div>
+
+    </article>
+
+    <button class="start-button letter-continue hidden"
+        id="letterContinueButton">
+        Seguir con nuestra historia ♡
+    </button>
+
+</section>
+
 
     </main>
 
