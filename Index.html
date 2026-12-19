@@ -1,294 +1,308 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#fff0f5">
-    <meta name="description" content="Una pequeña sorpresa hecha con amor para Marian.">
-
-    <title>Nuestro primer capítulo ❤️</title>
-
-    <link rel="stylesheet" href="css/style.css">
-
-    <script src="js/main.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Te amo</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 </head>
-
 <body>
+  <!-- Corazones flotantes de fondo -->
+  <div id="floatingHearts" class="floating-hearts" aria-hidden="true"></div>
 
-    <!-- Decoración de fondo -->
-    <div class="background-hearts" id="backgroundHearts"></div>
+  <!-- ================= BARRA DE NAVEGACIÓN SUPERIOR (SE ACTIVA AL TERMINAR EL RECORRIDO) ================= -->
+  <nav id="topNav" class="top-nav hidden" aria-label="Navegación del recorrido">
+    <button type="button" class="nav-link" data-target="welcome">Inicio</button>
+    <button type="button" class="nav-link" data-target="album">Galería</button>
+    <button type="button" class="nav-link" data-target="letter">Carta</button>
+    <button type="button" class="nav-link" data-target="counter">Cronómetro</button>
+    <button type="button" class="nav-link" data-target="quiz">Preguntas</button>
+    <button type="button" class="nav-link" data-target="final">Final</button>
+  </nav>
 
-    <main class="main-container">
-
-        <!-- Pantalla inicial -->
-        <section class="welcome-screen" id="welcomeScreen">
-
-            <div class="top-decoration">
-                <span>✦</span>
-                <span>♡</span>
-                <span>✦</span>
-            </div>
-
-            <div class="main-heart">
-                <span>♥</span>
-            </div>
-
-            <p class="small-title">
-                UNA PEQUEÑA SORPRESA PARA TI
-            </p>
-
-            <h1>
-                Hola, <span>mi amor</span> ♡
-            </h1>
-
-            <p class="welcome-description">
-                He preparado algo especial para ti.
-                Un pequeño lugar donde guardar algunos
-                de nuestros momentos y todo lo bonito
-                que todavía nos queda por vivir.
-            </p>
-
-            <div class="date-decoration">
-                <span>26 · 11 · 2026</span>
-                <span class="date-heart">♥</span>
-            </div>
-
-            <button class="start-button" id="startButton">
-                Tengo algo para ti
-                <span>♡</span>
-            </button>
-
-            <p class="bottom-message">
-                Hecho especialmente para ti, Marian.
-            </p>
-
-        </section>
-
-<!-- SEGUNDA PANTALLA -->
-<section class="next-screen hidden" id="nextScreen">
-
-    <div class="main-heart small-heart">
-        <span>♥</span>
-    </div>
-
-    <p class="small-title">NUESTRO PRIMER CAPÍTULO</p>
-
-    <h2>Qué bonito es tenerte en mi vida.</h2>
-
-    <p class="welcome-description">
-        Cada momento contigo se convierte
-        en un recuerdo que quiero conservar.
-    </p>
-
-    <div class="coming-soon">
-        <span>♡</span>
-        <p>Y quiero enseñarte algunos de ellos...</p>
-    </div>
-
-    <button class="start-button" id="memoriesButton">
-        Ver nuestros recuerdos ♡
+  <!-- ================= FASE 7: REPRODUCTOR DE MÚSICA ================= -->
+  <audio id="bgMusic" src="assets/music/Apocalypse - Cigarettes After Sex.mp3" preload="metadata" loop></audio>
+  <aside id="musicWidget" class="music-widget" aria-label="Reproductor de música">
+    <button
+      type="button"
+      id="musicToggleBtn"
+      class="music-toggle-btn"
+      aria-label="Reproducir o pausar música"
+      aria-pressed="false"
+    >
+      <span id="musicIcon" class="music-icon" aria-hidden="true">♪</span>
+      <span id="musicStatus" class="music-status">Música</span>
     </button>
+    <div id="musicVisualizer" class="music-visualizer" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <label class="music-volume-wrap" aria-label="Control de volumen">
+      <input
+        type="range"
+        id="musicVolume"
+        class="music-volume"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.45"
+      />
+    </label>
+  </aside>
 
-</section>
+  <!-- ================= FASE 1: PANTALLA DE BIENVENIDA ================= -->
+  <section id="welcomeScreen" class="screen welcome-screen active" aria-label="Pantalla de bienvenida">
+    <div class="screen-card welcome-card">
+      <div class="heart-decorations" aria-hidden="true">
+        <span>♡</span>
+        <span>❤</span>
+        <span>♡</span>
+      </div>
 
+      <div class="main-heart" aria-hidden="true">❤</div>
 
-<!-- TERCERA PANTALLA: ÁLBUM DE RECUERDOS -->
-<section class="memories-screen hidden" id="memoriesScreen">
+      <h1 class="welcome-title">Hola, mi amor</h1>
+      <p class="welcome-description">
+        Hice un pequeñito recuerdo para agradecer que me aceptaras como tu pareja y celebrar este mes que ha pasado. <br> Oficialmente desde el:
+      </p>
 
-    <header class="memories-header">
+      <p class="anniversary-date">26 · 11 · 2026</p>
+      <br>
+      <button type="button" id="startBtn" class="btn-romantic">
+        Tengo algo para ti
+      </button>
+    </div>
+  </section>
 
-        <p class="small-title">NUESTROS MOMENTOS</p>
+  <!-- ================= FASE 2: INTRODUCCIÓN ================= -->
+  <section id="introScreen" class="screen intro-screen" aria-label="Introducción a nuestra historia">
+    <div class="screen-card intro-card">
+      <div class="main-heart" aria-hidden="true">❤</div>
 
-        <h2>Un álbum para ti, mi amor ♡</h2>
+      <h2 class="section-title">Nuestro primer capítulo</h2>
+      <p class="intro-subtitle">Para el amor de mi vida</p>
+      <p class="intro-text">
+        En solo un mes contigo, mi reina, se que no podemos hablar todo el dia pero los pequeños momentos se han vuelto de mis favoritos.
+        He trabajado en esta pequeñita sorpresa para ti.
+      </p>
 
-        <p>
-            Porque hay momentos que merecen
-            quedarse guardados para siempre.
-        </p>
+      <button type="button" id="goToAlbumBtn" class="btn-romantic">
+        Ver mis recuerdos
+      </button>
+    </div>
+  </section>
 
-    </header>
+  <!-- ================= FASE 3: ÁLBUM POLAROID ================= -->
+  <section id="albumScreen" class="screen album-screen" aria-label="Álbum de fotografías Polaroid">
+    <div class="album-header">
+      <h2 class="section-title">Mis recuerdos</h2>
+      <p class="section-subtitle">Pequeños instantes que quiero guardar para siempre</p>
+    </div>
 
-
-    <!-- ÁLBUM POLAROID -->
     <div class="polaroid-gallery">
+      <figure class="polaroid-card polaroid-1">
+        <div class="polaroid-frame">
+          <img
+            src="assets/img/ft pri.jpeg"
+            alt="Recuerdo 1 junto a Marian"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="polaroid-caption">
+          La primera foto que me enviaste
+        </figcaption>
+      </figure>
 
-        <!-- FOTOGRAFÍA 1 -->
-        <article class="polaroid polaroid-one">
+      <figure class="polaroid-card polaroid-2">
+        <div class="polaroid-frame">
+          <img
+            src="assets/img/ft pies.jpeg"
+            alt="Recuerdo 2 junto a Marian"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="polaroid-caption">
+          La unica foto juntos y <br> de tu pie tierno
+        </figcaption>
+      </figure>
 
-            <div class="photo-container">
-                <img
-                    src="assets/images/recuerdo-1.jpg"
-                    alt="Nuestro primer recuerdo"
-                    loading="lazy"
-                >
-            </div>
-
-            <div class="polaroid-caption">
-                <p>Un momento especial ♡</p>
-                <span>Un recuerdo contigo</span>
-            </div>
-
-        </article>
-
-
-        <!-- FOTOGRAFÍA 2 -->
-        <article class="polaroid polaroid-two">
-
-            <div class="photo-container">
-                <img
-                    src="assets/images/recuerdo-2.jpg"
-                    alt="Un momento juntos"
-                    loading="lazy"
-                >
-            </div>
-
-            <div class="polaroid-caption">
-                <p>De esos días bonitos</p>
-                <span>Contigo todo es especial</span>
-            </div>
-
-        </article>
-
-
-        <!-- FOTOGRAFÍA 3 -->
-        <article class="polaroid polaroid-three">
-
-            <div class="photo-container">
-                <img
-                    src="assets/images/recuerdo-3.jpg"
-                    alt="Otro recuerdo especial"
-                    loading="lazy"
-                >
-            </div>
-
-            <div class="polaroid-caption">
-                <p>Un recuerdo más ♥</p>
-                <span>Y muchos por venir...</span>
-            </div>
-
-        </article>
-
+      <figure class="polaroid-card polaroid-3">
+        <div class="polaroid-frame">
+          <img
+            src="assets/img/ft fav.jpeg"
+            alt="Recuerdo 3 junto a Marian"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="polaroid-caption">
+          Y la foto que mas me gusta
+        </figcaption>
+      </figure>
     </div>
 
+    <div class="album-footer">
+      <p class="album-message">
+        Gracias por regalarme un primer mes tan dulce, tierno e inolvidable.
+      </p>
+      <button type="button" id="goToLetterBtn" class="btn-romantic">
+        Continuar nuestra historia
+      </button>
+    </div>
+  </section>
 
-    <div class="album-message">
+  <!-- ================= FASE 4: CARTA PARA MARIAN ================= -->
+  <section id="letterScreen" class="screen letter-screen" aria-label="Carta para mi amor">
+    <h2 class="section-title">Una carta para mi amor</h2>
 
-        <span>♡</span>
+    <div class="envelope-stage">
+      <div
+        id="envelopeContainer"
+        class="envelope-container"
+        role="button"
+        tabindex="0"
+        aria-label="Abrir sobre con la carta"
+        aria-expanded="false"
+      >
+        <div class="envelope">
+          <div class="envelope-back"></div>
+
+          <div class="envelope-paper" aria-hidden="true">
+            <span class="paper-line"></span>
+            <span class="paper-line short"></span>
+          </div>
+
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal" aria-hidden="true">❤</div>
+        </div>
+        <p class="envelope-hint">Toca el sobre para abrirlo</p>
+      </div>
+
+      <article id="letterPaper" class="letter-paper" aria-live="polite">
+        <div class="letter-hearts" id="letterHearts" aria-hidden="true"></div>
+
+        <p class="letter-greeting">Mi amor,</p>
 
         <p>
-            No importa cuántas fotografías tengamos,
-            siempre habrá nuevos momentos que
-            guardar contigo.
+          Feliz primer mes. Desde ese jueves (26 de noviembre de 2026), cada conversación,
+          cada risa y cada momento compartido contigo se ha convertido en algo muy especial para mí.
         </p>
 
-        <span>♡</span>
+        <p>
+          Quise hacerte esta página porque me encanta poder usar lo que estoy aprendiendo para
+          regalarte algo único, hecho con dedicación y pensado solo en ti.
+        </p>
 
+        <p>
+          Gracias por tu cariño, por estar en mi vida y por hacer que nuestro primer capítulo
+          sea tan bonito. Ojalá sigamos escribiendo muchos más juntos.
+        </p>
+
+        <p class="letter-signature">
+          Con todo mi amor, mi niña,<br />
+          <strong>Tu desarrollador</strong>
+        </p>
+
+        <button type="button" id="continueAfterLetterBtn" class="btn-romantic">
+          Continuar
+        </button>
+      </article>
     </div>
+  </section>
 
+  <!-- ================= FASE 5: CONTADOR DE TIEMPO JUNTOS ================= -->
+  <section id="counterScreen" class="screen counter-screen" aria-label="Contador de nuestro tiempo juntos">
+    <div class="screen-card counter-card-main">
+      <div class="main-heart" aria-hidden="true">❤</div>
+      <h2 class="section-title">Cada segundo contigo <br> se hace mejor</h2>
+      <p id="counterStatus" class="section-subtitle">
+        Desde el 26 de noviembre de 2026
+      </p>
 
-    <button class="start-button" id="continueButton">
-        Continuar nuestra historia
-        <span>♡</span>
-    </button>
-
-</section>
-
-
-<!-- FASE 3: CARTA PARA MARIAN -->
-<section class="letter-screen hidden" id="letterScreen">
-
-    <header class="letter-header">
-        <p class="small-title">ALGO QUE QUIERO DECIRTE</p>
-        <h2>Una carta para mi amor ♡</h2>
-        <p>Hay palabras que merecen un lugar especial.</p>
-    </header>
-
-    <!-- SOBRE INTERACTIVO -->
-    <div class="envelope-container" id="envelopeContainer">
-
-        <div class="envelope" id="envelope">
-
-            <div class="envelope-back"></div>
-
-            <div class="letter-preview">
-                <span>Para Marian</span>
-                <span>Con mucho cariño ♡</span>
-            </div>
-
-            <div class="envelope-front"></div>
-
-            <div class="envelope-flap"></div>
-
-            <div class="envelope-heart">♥</div>
-
+      <div class="counter-grid" role="timer" aria-live="polite">
+        <div class="counter-card">
+          <span id="daysCount" class="counter-value">00</span>
+          <span class="counter-label">Días</span>
         </div>
+        <div class="counter-card">
+          <span id="hoursCount" class="counter-value">00</span>
+          <span class="counter-label">Horas</span>
+        </div>
+        <div class="counter-card">
+          <span id="minutesCount" class="counter-value">00</span>
+          <span class="counter-label">Minutos</span>
+        </div>
+        <div class="counter-card">
+          <span id="secondsCount" class="counter-value">00</span>
+          <span class="counter-label">Segundos</span>
+        </div>
+      </div>
 
+      <button type="button" id="goToQuizBtn" class="btn-romantic">
+        Continuar a las preguntas
+      </button>
     </div>
+  </section>
 
-    <p class="envelope-instruction" id="envelopeInstruction">
-        Toca el sobre para abrir tu carta ♡
-    </p>
+  <!-- ================= FASE 6: PREGUNTAS SOBRE NOSOTROS ================= -->
+  <section id="quizScreen" class="screen quiz-screen" aria-label="Preguntas sobre nosotros">
+    <div class="screen-card quiz-card">
+      <div class="quiz-header">
+        <h2 class="section-title">Preguntas sobre nosotros</h2>
+        <p id="quizProgress" class="quiz-progress">Pregunta 1 de 4</p>
+      </div>
 
-    <!-- CARTA -->
-    <article class="letter-paper hidden" id="letterPaper">
+      <div id="quizQuestionWrap" class="quiz-body">
+        <p id="quizQuestionText" class="quiz-question"></p>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+        <button type="button" id="quizNextBtn" class="btn-romantic hidden">
+          Siguiente pregunta
+        </button>
+      </div>
 
-        <div class="letter-decoration">♡</div>
-
-        <p class="letter-greeting">Para mi querida Marian:</p>
-
-        <div class="letter-content">
-
-            <p>
-                Mi amor, quería aprovechar este momento
-                para dedicarte unas palabras.
-            </p>
-
-            <p>
-                Desde que comenzamos esta historia,
-                has formado parte de momentos que
-                quiero guardar con mucho cariño.
-            </p>
-
-            <p>
-                Me hace feliz poder compartir contigo,
-                conocerte cada día un poquito más
-                y seguir creando recuerdos a tu lado.
-            </p>
-
-            <p>
-                No sé qué nos espera más adelante,
-                pero sí sé que quiero disfrutar cada
-                momento que podamos compartir.
-            </p>
-
-            <p>
-                Gracias por formar parte de mi vida,
-                por ser tú y por permitirme compartir
-                esta pequeña historia contigo.
-            </p>
-
+      <div id="quizResultWrap" class="quiz-result hidden" aria-live="polite">
+        <div class="main-heart" aria-hidden="true">❤</div>
+        <h3 class="quiz-result-title">¡Gracias por jugar, mi amor!</h3>
+        <p id="quizResultText" class="quiz-result-text"></p>
+        <div class="quiz-result-actions">
+          <button type="button" id="quizRetryBtn" class="btn-secondary">
+            Volver a responder
+          </button>
+          <button type="button" id="goToFinalBtn" class="btn-romantic">
+            Ver sorpresa final
+          </button>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="letter-signature">
-            <p>Con mucho amor,</p>
-            <span>Tu persona especial ♥</span>
-        </div>
+  <!-- ================= FASE 8: SORPRESA FINAL ================= -->
+  <section id="finalScreen" class="screen final-screen" aria-label="Sorpresa final">
+    <div class="screen-card final-card">
+      <div id="finalHearts" class="final-hearts" aria-hidden="true"></div>
 
-        <div class="letter-decoration">✿</div>
+      <div class="main-heart" aria-hidden="true">❤</div>
+      <h2 class="section-title">Esto es solo el comienzo de nuestra historia</h2>
+      <p class="final-subtitle">Feliz primer mes, AMOR</p>
+      <p class="final-message">
+        Gracias por ser mi persona favorita en este primer mes y por llenar mis días de
+        ternura, risas y tranquilidad. Ojalá sigamos sumando recuerdos, fotos, canciones y
+        capítulos juntos.
+      </p>
+      <p class="final-quote">“Contigo todo se siente más bonito.”</p>
+      <p class="final-signature">Siempre con cariño,<br /><strong>Francisco</strong></p>
 
-    </article>
+      <div class="final-actions">
+        <button type="button" id="restartStoryBtn" class="btn-romantic">
+          Volver a la galería
+        </button>
+      </div>
+    </div>
+  </section>
 
-    <button class="start-button letter-continue hidden"
-        id="letterContinueButton">
-        Seguir con nuestra historia ♡
-    </button>
-
-</section>
-
-
-    </main>
-
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,232 +1,461 @@
+(() => {
+  const screens = {
+    welcome: document.getElementById("welcomeScreen"),
+    intro: document.getElementById("introScreen"),
+    album: document.getElementById("albumScreen"),
+    letter: document.getElementById("letterScreen"),
+    counter: document.getElementById("counterScreen"),
+    quiz: document.getElementById("quizScreen"),
+    final: document.getElementById("finalScreen")
+  };
 
-/* =================================
-   NUESTRO PRIMER CAPITULO
-   Funciones principales
-================================= */
+  const buttons = {
+    start: document.getElementById("startBtn"),
+    toAlbum: document.getElementById("goToAlbumBtn"),
+    toLetter: document.getElementById("goToLetterBtn"),
+    continueAfterLetter: document.getElementById("continueAfterLetterBtn"),
+    toQuiz: document.getElementById("goToQuizBtn"),
+    quizNext: document.getElementById("quizNextBtn"),
+    quizRetry: document.getElementById("quizRetryBtn"),
+    toFinal: document.getElementById("goToFinalBtn"),
+    restart: document.getElementById("restartStoryBtn")
+  };
 
-// Elementos HTML
+  const topNav = document.getElementById("topNav");
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const floatingHeartsContainer = document.getElementById("floatingHearts");
+  const envelopeContainer = document.getElementById("envelopeContainer");
+  const letterPaper = document.getElementById("letterPaper");
+  const letterHearts = document.getElementById("letterHearts");
+  const finalHearts = document.getElementById("finalHearts");
 
-const startButton = document.getElementById("startButton");
-
-const welcomeScreen = document.getElementById("welcomeScreen");
-
-const nextScreen = document.getElementById("nextScreen");
-
-const backgroundHearts = document.getElementById("backgroundHearts");
-
-
-// =================================
-// 1. GENERADOR DE CORAZONES
-// =================================
-
-function createHeart() {
-
-    const heart = document.createElement("span");
-
-    heart.classList.add("floating-heart");
-
-    heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
-
-    // Posición horizontal aleatoria
-
-    heart.style.left = Math.random() * 100 + "vw";
-
-    // Tamaño aleatorio
-
-    heart.style.fontSize = (15 + Math.random() * 20) + "px";
-
-    // Duración aleatoria
-
-    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-    // Agregar corazón al fondo
-
-    backgroundHearts.appendChild(heart);
-
-    // Eliminarlo cuando termina la animación
-
-    setTimeout(() => {
-        heart.remove();
-    }, 10000);
-}
-
-
-// Crear corazones periódicamente
-
-setInterval(createHeart, 700);
-
-
-// =================================
-// 2. BOTÓN DE BIENVENIDA
-// =================================
-
-startButton.addEventListener("click", function() {
-
-    // Ocultar bienvenida
-
-    welcomeScreen.classList.add("hidden");
-
-    // Mostrar segunda pantalla
-
-    nextScreen.classList.remove("hidden");
-
-    // Desplazar al inicio
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+  /* ================= BARRA DE NAVEGACIÓN SUPERIOR ================= */
+  const setActiveNavLink = (targetKey) => {
+    navLinks.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.target === targetKey);
     });
+  };
 
-    // Crear una pequeña lluvia de corazones
+  const unlockTopNav = () => {
+    topNav?.classList.remove("hidden");
+    document.body.classList.add("has-top-nav");
+  };
 
-    for (let i = 0; i < 15; i++) {
-        setTimeout(createHeart, i * 100);
+  navLinks.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.target;
+      if (target) showScreen(target);
+    });
+  });
+
+  /* ================= FASE 7: MÚSICA ================= */
+  const bgMusic = document.getElementById("bgMusic");
+  const musicWidget = document.getElementById("musicWidget");
+  const musicToggleBtn = document.getElementById("musicToggleBtn");
+  const musicStatus = document.getElementById("musicStatus");
+  const musicIcon = document.getElementById("musicIcon");
+  const musicVolume = document.getElementById("musicVolume");
+
+  let userPausedManually = false;
+  let firstGestureHandled = false;
+
+  const updateMusicUI = (isPlaying) => {
+    musicWidget?.classList.toggle("is-playing", isPlaying);
+    musicToggleBtn?.setAttribute("aria-pressed", String(isPlaying));
+    if (musicIcon) musicIcon.textContent = isPlaying ? "❚❚" : "♪";
+    if (musicStatus) musicStatus.textContent = isPlaying ? "Pausar" : "Música";
+  };
+
+  const cleanupFirstGestureListeners = () => {
+    firstGestureHandled = true;
+    document.removeEventListener("pointerdown", handleFirstGesture, true);
+    document.removeEventListener("keydown", handleFirstGesture, true);
+  };
+
+  const tryPlayMusic = async () => {
+    if (!bgMusic || !bgMusic.paused) return;
+    try {
+      await bgMusic.play();
+      userPausedManually = false;
+      updateMusicUI(true);
+    } catch {
+      updateMusicUI(false);
+    }
+  };
+
+  function handleFirstGesture() {
+    if (firstGestureHandled) return;
+    cleanupFirstGestureListeners();
+    if (!userPausedManually) {
+      tryPlayMusic();
+    }
+  }
+
+  if (bgMusic && musicVolume) {
+    bgMusic.volume = Number(musicVolume.value);
+    musicVolume.addEventListener("input", () => {
+      bgMusic.volume = Number(musicVolume.value);
+    });
+  }
+
+  bgMusic?.addEventListener("play", () => updateMusicUI(true));
+  bgMusic?.addEventListener("pause", () => updateMusicUI(false));
+  bgMusic?.addEventListener("error", () => {
+    musicWidget?.classList.remove("is-playing");
+    if (musicStatus) musicStatus.textContent = "Sin audio";
+  });
+
+  // Intento inicial al cargar (si el navegador lo permite)
+  tryPlayMusic();
+
+  // Primer toque/tecla para iniciar sin bloquear pausas posteriores
+  document.addEventListener("pointerdown", handleFirstGesture, true);
+  document.addEventListener("keydown", handleFirstGesture, true);
+
+  musicToggleBtn?.addEventListener("click", async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!bgMusic) return;
+
+    cleanupFirstGestureListeners();
+
+    if (!bgMusic.paused) {
+      userPausedManually = true;
+      bgMusic.pause();
+      updateMusicUI(false);
+    } else {
+      userPausedManually = false;
+      await tryPlayMusic();
+    }
+  });
+
+  /* ================= FASE 4: SOBRE Y CARTA ================= */
+  let isEnvelopeOpened = false;
+  let openTimeoutId = null;
+  let settleTimeoutId = null;
+
+  const clearEnvelopeTimers = () => {
+    window.clearTimeout(openTimeoutId);
+    window.clearTimeout(settleTimeoutId);
+    openTimeoutId = null;
+    settleTimeoutId = null;
+  };
+
+  const prepareEnvelopeScreen = () => {
+    if (!envelopeContainer || !letterPaper) return;
+    clearEnvelopeTimers();
+
+    if (isEnvelopeOpened) {
+      envelopeContainer.classList.add("is-opening", "is-settled", "is-hidden");
+      envelopeContainer.setAttribute("aria-expanded", "true");
+      envelopeContainer.style.pointerEvents = "none";
+      letterPaper.classList.add("is-visible");
+      return;
     }
 
-});
+    envelopeContainer.classList.remove("is-opening", "is-settled", "is-hidden");
+    envelopeContainer.setAttribute("aria-expanded", "false");
+    envelopeContainer.style.pointerEvents = "auto";
+    letterPaper.classList.remove("is-visible");
+  };
 
+  const spawnHeartBurst = (container, count = 8) => {
+    if (!container) return;
 
-// =================================
-// 3. MENSAJE EN CONSOLA
-// =================================
+    for (let i = 0; i < count; i += 1) {
+      const heart = document.createElement("span");
+      heart.className = "letter-mini-heart";
+      heart.textContent = i % 2 === 0 ? "❤" : "♡";
 
-console.log("Nuestro primer capítulo está listo ❤️");
-console.log("Un pequeño proyecto dedicado a Marian.");
+      const onLeftMargin = i % 2 === 0;
+      const horizontalPos = onLeftMargin
+        ? Math.random() * 10
+        : Math.random() * 10 + 88;
 
+      heart.style.left = `${horizontalPos}%`;
+      heart.style.top = `${Math.random() * 65 + 8}%`;
+      heart.style.animationDelay = `${i * 110}ms`;
 
-/* =================================
-   FASE 2 - NAVEGACION DEL ALBUM
-================================= */
+      container.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    }
+  };
 
-const memoriesButton = document.getElementById("memoriesButton");
+  const openEnvelope = () => {
+    if (isEnvelopeOpened || !envelopeContainer || !letterPaper) return;
+    isEnvelopeOpened = true;
 
-const memoriesScreen = document.getElementById("memoriesScreen");
+    clearEnvelopeTimers();
+    envelopeContainer.classList.add("is-opening");
+    envelopeContainer.setAttribute("aria-expanded", "true");
+    envelopeContainer.style.pointerEvents = "none";
 
-const continueButton = document.getElementById("continueButton");
+    openTimeoutId = window.setTimeout(() => {
+      envelopeContainer.classList.add("is-settled");
 
+      settleTimeoutId = window.setTimeout(() => {
+        envelopeContainer.classList.add("is-hidden");
+        letterPaper.classList.add("is-visible");
+        spawnHeartBurst(letterHearts, 8);
 
-// Abrir el álbum
+        letterPaper.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest"
+        });
+      }, 360);
+    }, 1100);
+  };
 
-memoriesButton.addEventListener("click", function() {
+  envelopeContainer?.addEventListener("click", openEnvelope);
+  envelopeContainer?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openEnvelope();
+    }
+  });
 
-    nextScreen.classList.add("hidden");
+  /* ================= FASE 5: CONTADOR DE TIEMPO JUNTOS ================= */
+  const counterEls = {
+    days: document.getElementById("daysCount"),
+    hours: document.getElementById("hoursCount"),
+    minutes: document.getElementById("minutesCount"),
+    seconds: document.getElementById("secondsCount"),
+    status: document.getElementById("counterStatus")
+  };
 
-    memoriesScreen.classList.remove("hidden");
+  // 26 de noviembre de 2026 00:00:00 en Costa Rica (UTC-6)
+  const ANNIVERSARY_MS = Date.parse("2026-11-26T00:00:00-06:00");
+  let counterIntervalId = null;
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+  const formatTwoDigits = (num) => String(num).padStart(2, "0");
 
-    // Pequeña lluvia de corazones
-
-    for (let i = 0; i < 20; i++) {
-        setTimeout(createHeart, i * 100);
+  const updateRelationshipCounter = () => {
+    if (!counterEls.days || !counterEls.hours || !counterEls.minutes || !counterEls.seconds) {
+      return;
     }
 
-});
+    const diffMs = Date.now() - ANNIVERSARY_MS;
 
-
-
-/* =================================
-   FASE 3 - CARTA PARA MARIAN
-================================= */
-
-// Elementos HTML
-
-const letterScreen = document.getElementById("letterScreen");
-const envelope = document.getElementById("envelope");
-const envelopeContainer = document.getElementById("envelopeContainer");
-const envelopeInstruction = document.getElementById("envelopeInstruction");
-const letterPaper = document.getElementById("letterPaper");
-const letterContinueButton = document.getElementById("letterContinueButton");
-
-
-// =================================
-// 1. ENTRAR A LA CARTA
-// =================================
-
-continueButton.addEventListener("click", function() {
-
-    memoriesScreen.classList.add("hidden");
-    letterScreen.classList.remove("hidden");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
-
-
-// =================================
-// 2. ABRIR EL SOBRE
-// =================================
-
-envelopeContainer.addEventListener("click", function() {
-
-    // Evitar aperturas repetidas
-
-    if (envelope.classList.contains("open")) {
-        return;
+    if (diffMs <= 0) {
+      counterEls.days.textContent = "00";
+      counterEls.hours.textContent = "00";
+      counterEls.minutes.textContent = "00";
+      counterEls.seconds.textContent = "00";
+      if (counterEls.status) {
+        counterEls.status.textContent = "Aún falta para el 26 de noviembre de 2026";
+      }
+      return;
     }
 
-    // Iniciar apertura
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
 
-    envelope.classList.add("open");
+    counterEls.days.textContent = formatTwoDigits(days);
+    counterEls.hours.textContent = formatTwoDigits(hours);
+    counterEls.minutes.textContent = formatTwoDigits(minutes);
+    counterEls.seconds.textContent = formatTwoDigits(seconds);
 
-    envelopeInstruction.style.opacity = "0";
+    if (counterEls.status) {
+      counterEls.status.textContent = "Desde el 26 de noviembre de 2026";
+    }
+  };
 
-    // Esperar a que termine la apertura de la solapa
+  const startRelationshipCounter = () => {
+    updateRelationshipCounter();
+    if (counterIntervalId !== null) return;
+    counterIntervalId = window.setInterval(updateRelationshipCounter, 1000);
+  };
 
-    setTimeout(function() {
+  /* ================= FASE 6: PREGUNTAS SOBRE NOSOTROS ================= */
+  const quizData = [
+    {
+      question: "¿Cuál fue uno de nuestros primeros momentos especiales?",
+      options: [
+        "Cuando empezamos a hablar y el tiempo voló",
+        "Nuestra primera risa juntos",
+        "El día en que nos hicimos novios"
+      ],
+      feedback: "Cada momento tiene un lugar especial en mi corazón ❤️"
+    },
+    {
+      question: "¿Qué es lo que más nos gusta hacer juntos?",
+      options: [
+        "Reírnos de cualquier cosa",
+        "Hablar y contarnos nuestro día",
+        "Pasar tiempo juntos sin prisa"
+      ],
+      feedback: "Me pare cool, hagamolo"
+    },
+    {
+      question: "¿Qué palabra describe mejor nuestro primer mes?",
+      options: ["Especial", "Tierno", "Inolvidable"],
+      feedback: "Y apenas estamos empezando."
+    },
+    {
+      question: "¿Qué deseo para nuestros próximos meses?",
+      options: [
+        "Más fotos y recuerdos",
+        "Seguir riendo igual de bonito",
+        "Escribir muchos capítulos más juntos"
+      ],
+      feedback: "Apoko si? Na mentiras, TE AMO💕"
+    }
+  ];
 
-        envelopeInstruction.textContent = "";
+  const quizEls = {
+    progress: document.getElementById("quizProgress"),
+    questionWrap: document.getElementById("quizQuestionWrap"),
+    questionText: document.getElementById("quizQuestionText"),
+    options: document.getElementById("quizOptions"),
+    feedback: document.getElementById("quizFeedback"),
+    resultWrap: document.getElementById("quizResultWrap"),
+    resultText: document.getElementById("quizResultText")
+  };
 
-        // Mostrar la carta
+  let currentQuestionIndex = 0;
 
-        letterPaper.classList.remove("hidden");
+  const renderQuizQuestion = () => {
+    const item = quizData[currentQuestionIndex];
+    if (!item || !quizEls.questionText || !quizEls.options) return;
 
-        // Forzar actualización visual antes de animar
+    quizEls.questionWrap?.classList.remove("hidden");
+    quizEls.resultWrap?.classList.add("hidden");
+    buttons.quizNext?.classList.add("hidden");
 
-        void letterPaper.offsetWidth;
+    if (quizEls.progress) {
+      quizEls.progress.textContent = `Pregunta ${currentQuestionIndex + 1} de ${quizData.length}`;
+    }
 
-        letterPaper.classList.add("revealed");
+    quizEls.questionText.textContent = item.question;
+    if (quizEls.feedback) quizEls.feedback.textContent = "";
+    quizEls.options.innerHTML = "";
 
-        // Mostrar botón
+    item.options.forEach((optionText) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-option-btn";
+      btn.textContent = optionText;
 
-        letterContinueButton.classList.remove("hidden");
+      btn.addEventListener("click", () => {
+        const allBtns = quizEls.options.querySelectorAll(".quiz-option-btn");
+        allBtns.forEach((b) => {
+          b.disabled = true;
+        });
+        btn.classList.add("is-selected");
 
-        // Corazones decorativos
-
-        for (let i = 0; i < 18; i++) {
-            setTimeout(createHeart, i * 150);
+        if (quizEls.feedback) {
+          quizEls.feedback.textContent = item.feedback;
         }
 
-        // Desplazamiento suave
+        if (buttons.quizNext) {
+          buttons.quizNext.textContent =
+            currentQuestionIndex === quizData.length - 1
+              ? "Ver resultado"
+              : "Siguiente pregunta";
+          buttons.quizNext.classList.remove("hidden");
+        }
+      });
 
-        setTimeout(function() {
+      quizEls.options.appendChild(btn);
+    });
+  };
 
-            letterPaper.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
+  const resetQuiz = () => {
+    currentQuestionIndex = 0;
+    renderQuizQuestion();
+  };
 
-        }, 700);
+  buttons.quizNext?.addEventListener("click", () => {
+    if (currentQuestionIndex < quizData.length - 1) {
+      currentQuestionIndex += 1;
+      renderQuizQuestion();
+    } else {
+      quizEls.questionWrap?.classList.add("hidden");
+      quizEls.resultWrap?.classList.remove("hidden");
+      if (quizEls.progress) quizEls.progress.textContent = "¡Completado!";
+      if (quizEls.resultText) {
+        quizEls.resultText.textContent =
+          "No hay respuestas incorrectas cuando se trata de nosotros. Gracias por compartir este primer mes conmigo, Marian.";
+      }
+    }
+  });
 
-    }, 1100);
+  buttons.quizRetry?.addEventListener("click", resetQuiz);
 
-});
+  /* ================= CORAZONES FLOTANTES ================= */
+  const createFloatingHeart = () => {
+    if (!floatingHeartsContainer) return;
 
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = Math.random() > 0.45 ? "❤" : "♡";
 
-// =================================
-// 3. BOTÓN DE CONTINUACIÓN
-// =================================
+    const size = Math.floor(Math.random() * 14) + 14;
+    const left = Math.random() * 100;
+    const duration = Math.random() * 5 + 6;
 
-letterContinueButton.addEventListener("click", function() {
+    heart.style.left = `${left}%`;
+    heart.style.fontSize = `${size}px`;
+    heart.style.animationDuration = `${duration}s`;
 
-    alert("Todavía nos quedan muchos momentos por compartir, mi amor. ♡");
+    floatingHeartsContainer.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove(), { once: true });
+  };
 
-});
+  for (let i = 0; i < 6; i += 1) {
+    window.setTimeout(createFloatingHeart, i * 450);
+  }
+  window.setInterval(createFloatingHeart, 1500);
 
-console.log("Fase 3 cargada correctamente ♡");
+  /* ================= NAVEGACIÓN ENTRE PANTALLAS ================= */
+  function showScreen(targetKey) {
+    const targetScreen = screens[targetKey];
+    if (!targetScreen) return;
+
+    Object.values(screens).forEach((screen) => {
+      if (screen) screen.classList.remove("active");
+    });
+
+    targetScreen.classList.add("active");
+    setActiveNavLink(targetKey);
+
+    if (targetKey === "letter") {
+      prepareEnvelopeScreen();
+    } else if (targetKey === "counter") {
+      startRelationshipCounter();
+    } else if (targetKey === "quiz") {
+      renderQuizQuestion();
+    } else if (targetKey === "final") {
+      unlockTopNav();
+      spawnHeartBurst(finalHearts, 10);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  buttons.start?.addEventListener("click", () => showScreen("intro"));
+  buttons.toAlbum?.addEventListener("click", () => showScreen("album"));
+  buttons.toLetter?.addEventListener("click", () => showScreen("letter"));
+  buttons.continueAfterLetter?.addEventListener("click", () => {
+    spawnHeartBurst(letterHearts, 10);
+    showScreen("counter");
+  });
+  buttons.toQuiz?.addEventListener("click", () => showScreen("quiz"));
+  buttons.toFinal?.addEventListener("click", () => showScreen("final"));
+  buttons.restart?.addEventListener("click", () => {
+    unlockTopNav();
+    showScreen("album");
+  });
+
+  prepareEnvelopeScreen();
+  updateRelationshipCounter();
+
+  window.addEventListener("beforeunload", () => {
+    clearEnvelopeTimers();
+    window.clearInterval(counterIntervalId);
+    cleanupFirstGestureListeners();
+  });
+})();

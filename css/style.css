@@ -1,818 +1,949 @@
-
-/* =================================
-   NUESTRO PRIMER CAPITULO
-   Diseño principal
-================================= */
-
-/* Variables de colores */
-
+/* ================= VARIABLES Y ESTILOS BASE ================= */
 :root {
-    --pink: #f8b8cc;
-    --pink-dark: #df789d;
-    --pink-light: #fff0f5;
-    --cream: #fffaf5;
-    --text: #795365;
-    --white: #ffffff;
+  --pink-pastel: #f8b8cc;
+  --pink-dark: #df789d;
+  --pink-light: #fff0f5;
+  --cream: #fffaf5;
+  --text: #795365;
+  --white: #ffffff;
+  --shadow-soft: 0 18px 40px rgba(121, 83, 101, 0.14);
+  --shadow-card: 0 12px 26px rgba(121, 83, 101, 0.12);
 }
 
-/* Configuración general */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    min-height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(
-        135deg,
-        #fff0f5,
-        #ffe4ed,
-        #fff8f3
-    );
-    color: var(--text);
-    overflow-x: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--pink-light) 0%, var(--cream) 52%, #fde2eb 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
 }
-
-/* Contenedor principal */
-
-.main-container {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    position: relative;
-    z-index: 2;
-}
-
-/* Pantalla de bienvenida */
-
-.welcome-screen,
-.next-screen {
-    width: 100%;
-    max-width: 500px;
-    min-height: 580px;
-    padding: 55px 35px;
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 30px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    box-shadow:
-        0 15px 50px rgba(202, 116, 151, 0.12),
-        0 5px 15px rgba(202, 116, 151, 0.05);
-
-    backdrop-filter: blur(10px);
-    animation: appear 1s ease;
-}
-
-/* Decoraciones superiores */
-
-.top-decoration {
-    display: flex;
-    gap: 25px;
-    font-size: 25px;
-    color: var(--pink-dark);
-    margin-bottom: 30px;
-}
-
-.top-decoration span:nth-child(2) {
-    font-size: 35px;
-    animation: heartbeat 2s infinite;
-}
-
-/* Corazón principal */
-
-.main-heart {
-    width: 110px;
-    height: 110px;
-    border-radius: 50%;
-    background: #ffe1eb;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    margin-bottom: 30px;
-
-    box-shadow: 0 8px 25px rgba(223, 120, 157, 0.15);
-
-    animation: heartbeat 2s infinite;
-}
-
-.main-heart span {
-    color: var(--pink-dark);
-    font-size: 55px;
-}
-
-/* Textos */
-
-.small-title {
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: 700;
-    color: var(--pink-dark);
-    margin-bottom: 18px;
-}
-
-h1 {
-    font-size: clamp(35px, 8vw, 48px);
-    color: #a85e7c;
-    margin-bottom: 20px;
-    font-weight: 600;
-}
-
-h1 span {
-    color: #dc83a4;
-}
-
-.welcome-description {
-    max-width: 350px;
-    font-size: 15px;
-    line-height: 1.9;
-    color: var(--text);
-}
-
-/* Fecha */
-
-.date-decoration {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 30px 0;
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #b46e8a;
-}
-
-.date-heart {
-    color: var(--pink-dark);
-}
-
-/* Botón */
-
-.start-button {
-    border: none;
-    outline: none;
-
-    padding: 17px 35px;
-    border-radius: 50px;
-
-    background: linear-gradient(
-        135deg,
-        #e99ab6,
-        #d9789b
-    );
-
-    color: white;
-    font-size: 15px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    box-shadow: 0 8px 20px rgba(217, 120, 155, 0.25);
-
-    transition: all 0.3s ease;
-}
-
-.start-button span {
-    margin-left: 8px;
-    font-size: 17px;
-}
-
-.start-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(217, 120, 155, 0.35);
-}
-
-.start-button:active {
-    transform: scale(0.96);
-}
-
-/* Mensaje inferior */
-
-.bottom-message {
-    margin-top: 35px;
-    font-size: 12px;
-    color: #b98b9d;
-}
-
-/* Segunda pantalla */
-
-.next-screen h2 {
-    color: #a85e7c;
-    font-size: 29px;
-    margin-bottom: 20px;
-}
-
-.small-heart {
-    width: 85px;
-    height: 85px;
-}
-
-.small-heart span {
-    font-size: 42px;
-}
-
-.coming-soon {
-    margin-top: 35px;
-    padding: 20px;
-    background: #fff0f5;
-    border-radius: 18px;
-    width: 100%;
-}
-
-.coming-soon span {
-    font-size: 25px;
-    color: var(--pink-dark);
-}
-
-.coming-soon p {
-    margin-top: 10px;
-    font-size: 13px;
-}
-
-/* Pantallas ocultas */
 
 .hidden {
-    display: none !important;
+  display: none !important;
 }
 
-/* Corazones flotantes */
-
-.background-hearts {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
+/* ================= CORAZONES FLOTANTES (FONDO) ================= */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
 }
 
 .floating-heart {
-    position: absolute;
-    bottom: -40px;
-    color: rgba(223, 120, 157, 0.35);
-    animation: floatUp linear forwards;
-}
-
-/* Animaciones */
-
-@keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.08);
-    }
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  position: absolute;
+  bottom: -40px;
+  color: var(--pink-pastel);
+  opacity: 0.65;
+  animation: floatUp linear forwards;
+  user-select: none;
 }
 
 @keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+  0% {
+    transform: translateY(0) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-115vh) scale(1.2) rotate(25deg);
+    opacity: 0;
+  }
 }
 
-/* Adaptación para celulares */
-
-@media (max-width: 480px) {
-
-    .main-container {
-        padding: 15px;
-    }
-
-    .welcome-screen,
-    .next-screen {
-        min-height: 550px;
-        padding: 40px 22px;
-        border-radius: 25px;
-    }
-
-    .welcome-description {
-        font-size: 14px;
-    }
-
-    .start-button {
-        padding: 16px 27px;
-    }
+/* ================= BARRA DE NAVEGACIÓN SUPERIOR ================= */
+.top-nav {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.55rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(223, 120, 157, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(121, 83, 101, 0.14);
+  max-width: calc(100vw - 220px);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-/* Accesibilidad: reducir movimiento */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
+.top-nav::-webkit-scrollbar {
+  display: none;
 }
 
-
-
-/* =================================
-   FASE 2 - ALBUM POLAROID
-================================= */
-
-.memories-screen {
-    width: 100%;
-    max-width: 850px;
-    min-height: 600px;
-    margin: 40px auto;
-    padding: 55px 30px;
-
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid white;
-    border-radius: 30px;
-
-    box-shadow: 0 15px 50px rgba(202, 116, 151, 0.12);
-
-    text-align: center;
-    animation: appear 0.8s ease;
+.nav-link {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.memories-header {
-    max-width: 550px;
-    margin: 0 auto 45px;
+.nav-link:hover {
+  background: var(--pink-light);
+  color: var(--pink-dark);
 }
 
-.memories-header h2 {
-    font-size: clamp(27px, 5vw, 38px);
-    color: #a85e7c;
-    margin-bottom: 15px;
+.nav-link.is-active {
+  background: linear-gradient(135deg, var(--pink-dark), #ec95b4);
+  color: var(--white);
 }
 
-.memories-header > p:last-child {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #795365;
+body.has-top-nav .screen {
+  padding-top: 5.5rem;
 }
 
-/* Galería */
+/* ================= FASE 7: WIDGET DE MÚSICA ================= */
+.music-widget {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.85rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(223, 120, 157, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(121, 83, 101, 0.14);
+}
+
+.music-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  background: transparent;
+  color: var(--pink-dark);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.music-icon {
+  font-size: 1.05rem;
+}
+
+.music-visualizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.music-visualizer span {
+  width: 3px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--pink-pastel);
+  transition: height 0.2s ease, background-color 0.2s ease;
+}
+
+.music-widget.is-playing .music-visualizer span {
+  background: var(--pink-dark);
+  animation: musicBar 0.85s ease-in-out infinite;
+}
+
+.music-widget.is-playing .music-visualizer span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.music-widget.is-playing .music-visualizer span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes musicBar {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+.music-volume {
+  width: 68px;
+  accent-color: var(--pink-dark);
+  cursor: pointer;
+}
+
+/* ================= PANTALLAS Y TRANSICIONES ================= */
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 4.5rem 1.25rem 3rem;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.screen.active {
+  display: flex;
+  animation: screenFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-card {
+  width: 100%;
+  max-width: 580px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(248, 184, 204, 0.55);
+  border-radius: 28px;
+  padding: 2.75rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ================= TIPOGRAFÍA Y BOTONES ================= */
+.section-title,
+.welcome-title {
+  color: var(--pink-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.welcome-title {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0.6rem 0 0.85rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+  margin-bottom: 0.65rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  color: var(--text);
+  opacity: 0.9;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.main-heart {
+  font-size: 3.2rem;
+  color: var(--pink-dark);
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.14);
+  }
+  40% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+}
+
+.btn-romantic,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.85rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-romantic {
+  border: none;
+  background: linear-gradient(135deg, var(--pink-dark), #ec95b4);
+  color: var(--white);
+  box-shadow: 0 10px 22px rgba(223, 120, 157, 0.34);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(223, 120, 157, 0.45);
+  background: var(--cream);
+  color: var(--pink-dark);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-romantic:hover,
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.03);
+}
+
+.btn-romantic:active,
+.btn-secondary:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-romantic:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--pink-pastel);
+  outline-offset: 4px;
+}
+
+/* ================= FASE 1: BIENVENIDA ================= */
+.heart-decorations {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  color: var(--pink-pastel);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-description {
+  font-size: 1.05rem;
+  margin-bottom: 1.15rem;
+}
+
+.anniversary-date {
+  display: inline-block;
+  padding: 0.35rem 1.1rem;
+  border-radius: 999px;
+  background: var(--pink-light);
+  border: 1px solid rgba(223, 120, 157, 0.3);
+  color: var(--pink-dark);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+/* ================= FASE 2: INTRODUCCIÓN ================= */
+.intro-subtitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.85rem;
+}
+
+.intro-text {
+  font-size: 1.02rem;
+  max-width: 46ch;
+  margin: 0 auto;
+}
+
+/* ================= FASE 3: ÁLBUM POLAROID ================= */
+.album-screen {
+  justify-content: flex-start;
+  gap: 2.25rem;
+}
+
+.album-header {
+  max-width: 600px;
+}
 
 .polaroid-gallery {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 35px;
-    padding: 15px 10px 40px;
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.5rem 0;
 }
 
-/* Tarjetas Polaroid */
-
-.polaroid {
-    width: 220px;
-    padding: 12px 12px 20px;
-
-    background: #fffdfb;
-    border-radius: 3px;
-
-    box-shadow:
-        0 8px 20px rgba(130, 75, 95, 0.13);
-
-    transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease;
-
-    opacity: 0;
-    animation: polaroidAppear 0.8s ease forwards;
+.polaroid-card {
+  width: min(275px, 86vw);
+  background: var(--white);
+  padding: 0.9rem 0.9rem 1.4rem;
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s ease;
+  opacity: 0;
+  animation: polaroidAppear 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.polaroid-one {
-    transform: rotate(-5deg);
-    animation-delay: 0.1s;
+.polaroid-1 {
+  --angle: -3.5deg;
+  transform: rotate(var(--angle));
+  animation-delay: 0.1s;
 }
 
-.polaroid-two {
-    transform: rotate(4deg);
-    animation-delay: 0.3s;
+.polaroid-2 {
+  --angle: 2.5deg;
+  transform: rotate(var(--angle));
+  animation-delay: 0.25s;
 }
 
-.polaroid-three {
-    transform: rotate(-3deg);
-    animation-delay: 0.5s;
+.polaroid-3 {
+  --angle: -2deg;
+  transform: rotate(var(--angle));
+  animation-delay: 0.4s;
 }
-
-.polaroid:hover {
-    transform: rotate(0deg) translateY(-10px) scale(1.04);
-    box-shadow: 0 15px 30px rgba(130, 75, 95, 0.2);
-    z-index: 3;
-}
-
-/* Fotografías */
-
-.photo-container {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    background: #ffe8ef;
-}
-
-.photo-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* Texto de cada Polaroid */
-
-.polaroid-caption {
-    padding-top: 17px;
-    font-family: 'Segoe Print', 'Comic Sans MS', cursive;
-    color: #a85e7c;
-}
-
-.polaroid-caption p {
-    font-size: 14px;
-    margin-bottom: 7px;
-}
-
-.polaroid-caption span {
-    font-size: 10px;
-    color: #bb8b9e;
-}
-
-/* Mensaje del álbum */
-
-.album-message {
-    max-width: 430px;
-    margin: 15px auto 35px;
-    padding: 22px;
-
-    background: #fff0f5;
-    border-radius: 20px;
-
-    color: #98627a;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.album-message span {
-    display: block;
-    color: #df789d;
-    font-size: 23px;
-    margin: 5px;
-}
-
-/* Animación de entrada */
 
 @keyframes polaroidAppear {
-    from {
-        opacity: 0;
-        translate: 0 35px;
-    }
-
-    to {
-        opacity: 1;
-        translate: 0 0;
-    }
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotate(var(--angle)) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--angle)) scale(1);
+  }
 }
 
-/* Adaptación móvil */
-
-@media (max-width: 600px) {
-
-    .memories-screen {
-        padding: 40px 17px;
-        margin: 15px auto;
-    }
-
-    .polaroid-gallery {
-        gap: 35px;
-    }
-
-    .polaroid {
-        width: min(230px, 85%);
-    }
-
+.polaroid-card:hover {
+  transform: translateY(-10px) rotate(0deg) scale(1.04);
+  box-shadow: 0 22px 42px rgba(121, 83, 101, 0.22);
+  z-index: 3;
 }
 
+.polaroid-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--pink-light);
+}
 
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
+.polaroid-caption {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--text);
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-/* =================================
-   FASE 3 - CARTA INTERACTIVA
-   VERSION LIMPIA
-================================= */
+.album-footer {
+  max-width: 560px;
+  text-align: center;
+}
 
+.album-message {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* ================= FASE 4: SOBRE Y CARTA CINEMATOGRÁFICA ================= */
 .letter-screen {
-    width: 100%;
-    max-width: 750px;
-    margin: 30px auto;
-    padding: 45px 25px;
-    text-align: center;
-    background: rgba(255,255,255,0.85);
-    border-radius: 30px;
-    box-shadow: 0 15px 50px rgba(202,116,151,0.12);
-    animation: appear 0.8s ease;
+  justify-content: flex-start;
+  gap: 2rem;
 }
 
-.letter-header {
-    margin-bottom: 30px;
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
 }
-
-.letter-header h2 {
-    color: #a85e7c;
-    font-size: clamp(25px, 5vw, 36px);
-    margin-bottom: 12px;
-}
-
-.letter-header p:last-child {
-    color: #986d80;
-    font-size: 14px;
-}
-
-
-/* =================================
-   SOBRE
-================================= */
 
 .envelope-container {
-    width: 100%;
-    min-height: 245px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1200px;
-    padding: 35px 0 15px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease,
+              visibility 0s linear 0s;
+}
+
+.envelope-container:hover:not(.is-opening):not(.is-hidden) {
+  transform: translateY(-6px);
+}
+
+.envelope-container:focus-visible {
+  outline: 3px solid var(--pink-dark);
+  outline-offset: 10px;
+  border-radius: 18px;
 }
 
 .envelope {
-    width: 270px;
-    height: 175px;
-    position: relative;
-    cursor: pointer;
-    transform-style: preserve-3d;
-    transition: transform 0.7s ease;
+  position: relative;
+  width: min(330px, 84vw);
+  height: 210px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 30px rgba(121, 83, 101, 0.2));
 }
 
 .envelope-back {
-    position: absolute;
-    inset: 0;
-    background: #f5b8cc;
-    border-radius: 8px;
-    z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #f3a4be, var(--pink-dark));
+  border-radius: 14px;
+  z-index: 1;
 }
 
-/* Carta pequeña dentro del sobre */
-
-.letter-preview {
-    position: absolute;
-    width: 90%;
-    height: 145px;
-    left: 5%;
-    top: 10px;
-
-    background: #fffaf5;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-
-    color: #a85e7c;
-    font-family: 'Segoe Print', cursive;
-    font-size: 13px;
-
-    z-index: 2;
-
-    transition:
-        transform 1.3s cubic-bezier(.2,.8,.2,1),
-        opacity 0.5s ease;
+.envelope-paper {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 10px;
+  height: 170px;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 1.3rem;
+  box-shadow: 0 6px 18px rgba(121, 83, 101, 0.14);
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
 }
 
-/* Parte delantera */
+.paper-line {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(223, 120, 157, 0.24);
+  margin-bottom: 10px;
+}
+
+.paper-line.short {
+  width: 60%;
+}
 
 .envelope-front {
-    position: absolute;
-    inset: 0;
-    background: #e99ab6;
-
-    clip-path: polygon(
-        0 0,
-        50% 55%,
-        100% 0,
-        100% 100%,
-        0 100%
-    );
-
-    z-index: 4;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--pink-light) 0%, var(--pink-pastel) 100%);
+  clip-path: polygon(0 32%, 50% 68%, 100% 32%, 100% 100%, 0 100%);
+  border-radius: 14px;
+  z-index: 3;
 }
-
-/* Solapa */
 
 .envelope-flap {
-    position: absolute;
-    inset: 0;
-
-    background: #f8c5d5;
-
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        50% 60%
-    );
-
-    transform-origin: top center;
-    transform: rotateX(0deg);
-
-    transition: transform 1.1s ease-in-out;
-
-    backface-visibility: hidden;
-    z-index: 5;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  background: linear-gradient(180deg, #f9c6d6 0%, #ee9cb7 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 4;
+  backface-visibility: hidden;
 }
 
-.envelope-heart {
-    position: absolute;
-    top: 67px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    color: white;
-    font-size: 28px;
-    z-index: 6;
-
-    transition: opacity 0.4s ease;
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--pink-dark);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  box-shadow: 0 6px 14px rgba(121, 83, 101, 0.22);
+  z-index: 5;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-
-/* =================================
-   ANIMACION DE APERTURA
-================================= */
-
-.envelope.open .envelope-flap {
-    transform: rotateX(180deg);
+.envelope-hint {
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 500;
 }
 
-.envelope.open .envelope-heart {
-    opacity: 0;
+.envelope-container.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
 }
 
-.envelope.open .letter-preview {
-    transform: translateY(-125px) scale(1.08);
-    opacity: 0;
+.envelope-container.is-opening .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.45);
 }
 
-.envelope.open {
-    transform: translateY(-5px);
+.envelope-container.is-opening .envelope-paper {
+  transform: translateY(-120px);
 }
 
-
-/* Instrucción */
-
-.envelope-instruction {
-    color: #a85e7c;
-    font-size: 13px;
-    margin: 5px 0 20px;
-    transition: opacity 0.5s ease;
+.envelope-container.is-settled {
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.35s ease,
+              transform 0.35s ease,
+              visibility 0s linear 0.35s;
 }
 
-
-/* =================================
-   CARTA PRINCIPAL
-================================= */
+.envelope-container.is-hidden {
+  display: none;
+}
 
 .letter-paper {
-    width: 100%;
-    max-width: 560px;
-    margin: 15px auto 30px;
-    padding: 40px 35px;
-
-    background: #fffdf8;
-    border: 1px solid #f4dce4;
-    border-radius: 8px;
-
-    box-shadow: 0 12px 30px rgba(150,90,110,0.12);
-
-    text-align: left;
-
-    opacity: 0;
-    transform: translateY(100px) scale(0.85);
-    transform-origin: top center;
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background: var(--cream);
+  color: var(--text);
+  border: 1px solid rgba(223, 120, 157, 0.28);
+  border-radius: 24px;
+  padding: 2.35rem 2.1rem;
+  box-shadow: 0 22px 50px rgba(121, 83, 101, 0.18);
+  text-align: left;
+  z-index: 4;
 }
 
-/* Animación de aparición */
-
-.letter-paper.revealed {
-    animation: revealLetter 1.8s cubic-bezier(.16,1,.3,1) forwards;
+.letter-paper.is-visible {
+  display: block;
+  animation: revealLetter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes revealLetter {
-
-    0% {
-        opacity: 0;
-        transform: translateY(100px) scale(0.85);
-    }
-
-    65% {
-        opacity: 1;
-        transform: translateY(-8px) scale(1.02);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-
-}
-
-
-/* Decoraciones */
-
-.letter-decoration {
-    text-align: center;
-    color: #d9789b;
-    font-size: 27px;
-    margin: 10px 0 25px;
+  0% {
+    opacity: 0;
+    transform: translateY(64px) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .letter-greeting {
-    font-family: 'Segoe Print', cursive;
-    color: #b45e80;
-    font-size: 17px;
-    margin-bottom: 25px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pink-dark);
+  margin-bottom: 1rem;
 }
 
-.letter-content p {
-    color: #795365;
-    font-size: 14px;
-    line-height: 2;
-    margin-bottom: 18px;
+.letter-paper p {
+  margin-bottom: 1rem;
+  font-size: 1.03rem;
 }
 
 .letter-signature {
-    margin-top: 35px;
-    text-align: right;
-    color: #a85e7c;
-    line-height: 2;
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+  text-align: right;
+  font-size: 1.05rem;
+  color: var(--pink-dark);
 }
 
-.letter-signature span {
-    font-family: 'Segoe Print', cursive;
-    font-size: 17px;
+.letter-paper .btn-romantic {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.letter-continue {
-    margin-top: 15px;
+.letter-hearts {
+  position: absolute;
+  inset: -28px -42px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: -1;
 }
 
+.letter-mini-heart {
+  position: absolute;
+  color: var(--pink-dark);
+  font-size: 1.05rem;
+  opacity: 0;
+  animation: miniHeartFloat 1.8s ease-out forwards;
+}
 
-/* =================================
-   ADAPTACION MOVIL
-================================= */
+@keyframes miniHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.18);
+  }
+}
 
-@media (max-width: 480px) {
+/* ================= FASE 5: CONTADOR DE TIEMPO JUNTOS ================= */
+.counter-card-main {
+  max-width: 680px;
+}
 
-    .letter-screen {
-        padding: 35px 15px;
-    }
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
 
-    .envelope-container {
-        min-height: 220px;
-        padding: 25px 0 10px;
-    }
+.counter-card {
+  background: var(--cream);
+  border: 1px solid rgba(223, 120, 157, 0.32);
+  border-radius: 20px;
+  padding: 1.25rem 0.65rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
 
-    .envelope {
-        width: 240px;
-        height: 155px;
-    }
+.counter-value {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--pink-dark);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
 
-    .letter-paper {
-        padding: 28px 20px;
-    }
+.counter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
 
+/* ================= FASE 6: PREGUNTAS SOBRE NOSOTROS ================= */
+.quiz-card {
+  max-width: 620px;
+}
+
+.quiz-progress {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--pink-dark);
+  margin-bottom: 1.25rem;
+}
+
+.quiz-question {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quiz-option-btn {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(223, 120, 157, 0.35);
+  background: var(--cream);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--pink-light);
+  border-color: var(--pink-dark);
+}
+
+.quiz-option-btn.is-selected {
+  background: linear-gradient(135deg, var(--pink-pastel), #fbd3e0);
+  border-color: var(--pink-dark);
+  color: var(--text);
+  font-weight: 600;
+  transform: scale(1.01);
+}
+
+.quiz-option-btn:disabled {
+  cursor: default;
+  opacity: 0.88;
+}
+
+.quiz-feedback {
+  margin-top: 1.15rem;
+  min-height: 1.6em;
+  color: var(--pink-dark);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.quiz-result-title {
+  color: var(--pink-dark);
+  font-size: 1.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.quiz-result-text {
+  font-size: 1.04rem;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+/* ================= FASE 8: SORPRESA FINAL ================= */
+.final-card {
+  position: relative;
+  max-width: 620px;
+  overflow: hidden;
+}
+
+.final-subtitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--pink-dark);
+  margin-bottom: 1rem;
+}
+
+.final-message {
+  font-size: 1.04rem;
+  margin-bottom: 1.1rem;
+}
+
+.final-quote {
+  display: inline-block;
+  margin: 0.5rem 0 1.1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 16px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.final-signature {
+  color: var(--pink-dark);
+  font-size: 1.05rem;
+}
+
+.final-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.final-card > *:not(.final-hearts) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 780px) {
+  .top-nav {
+    top: auto;
+    bottom: 0.85rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  body.has-top-nav .screen {
+    padding-bottom: 5.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .screen-card {
+    padding: 2.15rem 1.4rem;
+    border-radius: 22px;
+  }
+
+  .letter-paper {
+    padding: 1.85rem 1.4rem;
+  }
+
+  .polaroid-gallery {
+    gap: 1.5rem;
+  }
+
+  .counter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .music-widget {
+    top: 0.7rem;
+    right: 0.7rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .music-volume {
+    width: 52px;
+  }
 }
