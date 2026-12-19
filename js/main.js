@@ -458,4 +458,13 @@
     window.clearInterval(counterIntervalId);
     cleanupFirstGestureListeners();
   });
+
+  /* ================= PWA: INSTALAR EN PANTALLA PRINCIPAL ================= */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+
 })();
