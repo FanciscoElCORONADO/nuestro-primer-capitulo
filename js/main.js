@@ -48,7 +48,7 @@
     });
   });
 
-  /* ================= FASE 7: MÚSICA ================= */
+  /* ================= FASE 7: MÚSICA (ARREGLO PARA CELULAR) ================= */
   const bgMusic = document.getElementById("bgMusic");
   const musicWidget = document.getElementById("musicWidget");
   const musicToggleBtn = document.getElementById("musicToggleBtn");
@@ -57,19 +57,12 @@
   const musicVolume = document.getElementById("musicVolume");
 
   let userPausedManually = false;
-  let firstGestureHandled = false;
 
   const updateMusicUI = (isPlaying) => {
     musicWidget?.classList.toggle("is-playing", isPlaying);
     musicToggleBtn?.setAttribute("aria-pressed", String(isPlaying));
     if (musicIcon) musicIcon.textContent = isPlaying ? "❚❚" : "♪";
     if (musicStatus) musicStatus.textContent = isPlaying ? "Pausar" : "Música";
-  };
-
-  const cleanupFirstGestureListeners = () => {
-    firstGestureHandled = true;
-    document.removeEventListener("pointerdown", handleFirstGesture, true);
-    document.removeEventListener("keydown", handleFirstGesture, true);
   };
 
   const tryPlayMusic = async () => {
@@ -82,14 +75,6 @@
       updateMusicUI(false);
     }
   };
-
-  function handleFirstGesture() {
-    if (firstGestureHandled) return;
-    cleanupFirstGestureListeners();
-    if (!userPausedManually) {
-      tryPlayMusic();
-    }
-  }
 
   if (bgMusic && musicVolume) {
     bgMusic.volume = Number(musicVolume.value);
@@ -105,19 +90,11 @@
     if (musicStatus) musicStatus.textContent = "Sin audio";
   });
 
-  // Intento inicial al cargar (si el navegador lo permite)
-  tryPlayMusic();
-
-  // Primer toque/tecla para iniciar sin bloquear pausas posteriores
-  document.addEventListener("pointerdown", handleFirstGesture, true);
-  document.addEventListener("keydown", handleFirstGesture, true);
-
+  // Botón de pausar / reanudar
   musicToggleBtn?.addEventListener("click", async (event) => {
     event.preventDefault();
     event.stopPropagation();
     if (!bgMusic) return;
-
-    cleanupFirstGestureListeners();
 
     if (!bgMusic.paused) {
       userPausedManually = true;
@@ -436,7 +413,12 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  buttons.start?.addEventListener("click", () => showScreen("intro"));
+  buttons.start?.addEventListener("click", () => {
+    if (!userPausedManually) {
+      tryPlayMusic();
+    }
+    showScreen("intro");
+  });
   buttons.toAlbum?.addEventListener("click", () => showScreen("album"));
   buttons.toLetter?.addEventListener("click", () => showScreen("letter"));
   buttons.continueAfterLetter?.addEventListener("click", () => {
@@ -453,12 +435,6 @@
   prepareEnvelopeScreen();
   updateRelationshipCounter();
 
-  window.addEventListener("beforeunload", () => {
-    clearEnvelopeTimers();
-    window.clearInterval(counterIntervalId);
-    cleanupFirstGestureListeners();
-  });
-
   /* ================= PWA: INSTALAR EN PANTALLA PRINCIPAL ================= */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
@@ -466,5 +442,8 @@
     });
   }
 
-
+  window.addEventListener("beforeunload", () => {
+    clearEnvelopeTimers();
+    window.clearInterval(counterIntervalId);
+  });
 })();

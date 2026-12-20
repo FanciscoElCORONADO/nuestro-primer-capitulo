@@ -1,4 +1,4 @@
-const CACHE_NAME = "primer-capitulo-v3";
+const CACHE_NAME = "primer-capitulo-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
